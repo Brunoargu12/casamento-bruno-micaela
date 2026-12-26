@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0b9">
+<title>Bruno & Micaela | Nosso casamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cover" class="cover" aria-label="Toque para abrir o convite">
+  <div class="cover-photo"></div><div class="cover-left"></div><div class="cover-right"></div>
+  <button class="seal" id="openInvite" aria-label="Abrir convite"></button>
+  <p class="open-hint">Toque aqui para abrir</p>
+</div>
+<audio id="music" src="musica.mp3" loop preload="auto"></audio>
+<button id="musicToggle" class="music-toggle" aria-label="Pausar música" hidden><span>Ⅱ</span><small>Música</small></button>
+<main id="invitation" class="invitation" hidden>
+  <section class="section hero reveal">
+    <div class="eyebrow">Com a bênção de Deus</div>
+    <h1>Bruno <span>&</span> Micaela</h1>
+    <p class="lead">convidam para o seu casamento</p>
+    <img class="photo photo-ring" src="foto1.jpg" alt="Bruno e Micaela abraçados ao ar livre">
+    <p class="verse">“Por isso o homem deixará pai e mãe e se unirá à sua mulher, e eles serão uma só carne.”</p>
+    <small class="reference">Gênesis 2:24</small>
+  </section>
+  <section class="section names reveal">
+    <img class="photo rings-photo" src="foto2.jpg" alt="Mãos do casal com alianças">
+    <p class="eyebrow">Uma nova história começa</p>
+    <h2>O nosso grande dia</h2>
+    <p class="date">20 . 12 . 2028</p><p class="date-sub">quarta-feira, às 16h</p>
+  </section>
+  <section class="section countdown-section reveal">
+    <p class="eyebrow">A contagem já começou</p><h2>Falta pouco!</h2>
+    <div class="countdown" aria-live="polite">
+      <div><strong id="days">000</strong><span>dias</span></div><div><strong id="hours">00</strong><span>horas</span></div>
+      <div><strong id="minutes">00</strong><span>minutos</span></div><div><strong id="seconds">00</strong><span>segundos</span></div>
+    </div>
+    <p class="verse short">“Coloca-me como selo sobre o teu coração, como selo sobre o teu braço.”</p><small class="reference">Cantares de Salomão 8:6</small>
+  </section>
+  <section class="section places reveal">
+    <div class="place-block"><span class="tiny-flower">✿</span><p class="eyebrow">Cerimônia</p><h2>Igreja Matriz de Nossa Senhora da Conceição</h2><p>Praça Getúlio Vargas<br>Sabará – MG</p><strong class="time">16h</strong></div>
+    <div class="place-block"><span class="tiny-flower">✿</span><p class="eyebrow">Recepção</p><h2>Sítio Arraial Velho</h2><p>Sabará – MG<br>Com buffet</p><strong class="time">18h30</strong></div>
+  </section>
+  <section class="section gallery-section reveal">
+    <p class="eyebrow">Um pouquinho de nós</p><h2>Nossos momentos</h2>
+    <div class="carousel" id="carousel"><div class="slides" id="slides">
+      <img src="foto3.jpg" alt="Foto do casal 1"><img src="foto4.jpg" alt="Foto do casal 2"><img src="foto5.jpg" alt="Foto do casal 3">
+      <img src="foto6.jpg" alt="Foto do casal 4"><img src="foto7.jpg" alt="Foto do casal 5"><img src="foto8.jpg" alt="Foto do casal 6">
+    </div></div>
+    <div class="dots" id="dots" aria-label="Selecionar foto"></div>
+  </section>
+  <section class="section actions-section reveal">
+    <p class="eyebrow">Será uma alegria ter você conosco</p><h2>Esperamos por você!</h2>
+    <p class="click-hint">Clique nos ícones</p>
+    <nav class="action-list">
+      <button class="pill" data-screen="ceremony"><span>⌖</span> LOCALIZAÇÃO DA CERIMÔNIA <b>›</b></button>
+      <button class="pill" data-screen="reception"><span>⌖</span> LOCALIZAÇÃO DA RECEPÇÃO <b>›</b></button>
+      <button class="pill" data-screen="gifts"><span>♡</span> LISTA DE PRESENTES <b>›</b></button>
+      <button class="pill" data-screen="guide"><span>♧</span> MANUAL DOS CONVIDADOS <b>›</b></button>
+      <button class="pill" data-screen="rsvp"><span>✓</span> CONFIRME SUA PRESENÇA <b>›</b></button>
+    </nav>
+  </section>
+  <footer class="section footer reveal">
+    <p>“Amar não é olhar um para o outro, é olhar juntos na mesma direção.”</p>
+    <small>Antoine de Saint-Exupéry · O Pequeno Príncipe</small>
+    <div class="signature">Com carinho, Bruno & Micaela</div>
+  </footer>
+</main>
+<div id="screen" class="screen" hidden>
+ <div class="screen-card"><button class="close-screen" id="closeScreen" aria-label="Fechar">×</button><div id="screenContent"></div></div>
+</div>
+<script type="module" src="app.js"></script>
+</body></html>

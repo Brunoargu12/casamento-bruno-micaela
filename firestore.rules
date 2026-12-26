@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "COLOQUE_O_EMAIL_ADMINISTRADOR";
+    }
+    match /confirmacoes/{id} {
+      // Qualquer convidado pode enviar somente uma confirmação válida.
+      allow create: if request.auth == null
+        && request.resource.data.keys().hasOnly(['nome', 'resposta', 'criadoEm'])
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() >= 2
+        && request.resource.data.nome.size() <= 100
+        && request.resource.data.resposta in ['Vou', 'Não vou']
+        && request.resource.data.criadoEm == request.time;
+      // Somente o administrador autenticado pode consultar a lista.
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}

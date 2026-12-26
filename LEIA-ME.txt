@@ -1,0 +1,47 @@
+CONVITE DE CASAMENTO — BRUNO & MICAELA
+========================================
+
+ARQUIVOS
+- index.html: convite público.
+- admin.html: painel privado dos noivos.
+- app.js / admin.js: interações e Firebase.
+- firebase-config.js: configuração pública do app Firebase.
+- firestore.rules: regras de segurança para o Firestore.
+- fotos, moldura e música: arquivos enviados por vocês.
+
+IMPORTANTE
+O convite visual e as demais telas já funcionam. A confirmação e o painel só funcionarão depois de configurar o Firebase. O arquivo firebase-config.js contém marcadores para substituir. Nunca coloque senha de usuário, chave privada ou credenciais de serviço nesse arquivo.
+
+1) CRIAR O PROJETO FIREBASE
+1. Entre em https://console.firebase.google.com/ e crie um projeto.
+2. No projeto, clique no ícone Web (</>) para registrar um aplicativo Web. Dê um nome, por exemplo "Convite Bruno e Micaela".
+3. Copie o objeto de configuração do Firebase e substitua os valores de firebase-config.js (apiKey, authDomain, projectId, storageBucket, messagingSenderId e appId).
+4. No menu Build > Firestore Database, crie um banco de dados. Escolha uma região próxima do Brasil, se disponível.
+5. Abra a aba Regras do Firestore e cole o conteúdo de firestore.rules. Antes de publicar, substitua COLOQUE_O_EMAIL_ADMINISTRADOR pelo e-mail exato que será usado no painel. Publique as regras.
+6. Em Build > Authentication > Começar > Sign-in method, ative E-mail/senha.
+7. Em Authentication > Users, adicione o usuário administrador com o e-mail e uma senha forte. Use essa conta somente em admin.html.
+
+2) TESTAR
+1. Abra o site por um servidor local ou publique no GitHub Pages (módulos JavaScript do Firebase não funcionam de forma confiável abrindo index.html diretamente como arquivo).
+2. Abra o convite, vá em "Confirme sua presença" e envie um teste.
+3. Abra admin.html, entre com o e-mail e senha criados no Firebase. A lista e os totais atualizam em tempo real.
+4. Se aparecer erro de permissão, confira se o e-mail das regras está idêntico ao usuário administrador e se as regras foram publicadas.
+
+3) PUBLICAR NO GITHUB PAGES
+1. Entre em https://github.com/ e crie um repositório público, por exemplo convite-casamento.
+2. Extraia o ZIP no computador ou celular. Envie TODOS os arquivos e imagens para a raiz do repositório (não envie somente o ZIP).
+3. No GitHub, abra Settings > Pages.
+4. Em "Build and deployment", escolha "Deploy from a branch"; selecione a branch main e a pasta /(root). Salve.
+5. Aguarde o GitHub publicar e abra o endereço informado na página Pages. O painel ficará em SEU-ENDERECO/admin.html.
+6. Para atualizar o convite, envie os arquivos alterados para o mesmo repositório.
+
+4) OBSERVAÇÕES
+- O convite usa a data 20/12/2028 às 16h no horário de Brasília. A contagem regressiva considera esse horário (UTC-3).
+- A localização da recepção abre uma busca pelo nome "Sítio Arraial Velho, Sabará-MG"; confirme o ponto exato no Google Maps antes do evento.
+- Os textos de traje, pontualidade, estacionamento e crianças são sugestões de exemplo e podem ser personalizados.
+- Os links de presentes são exatamente os informados no pedido.
+- O navegador pode bloquear áudio até o primeiro toque; por isso a música começa quando o convidado toca no lacre.
+- A moldura enviada é repetida verticalmente sem redesenhar as flores. A capa enviada é usada na abertura.
+
+5) SEGURANÇA
+As regras permitem criação pública de documentos na coleção confirmacoes, mas não permitem que visitantes leiam, alterem ou apaguem registros. A leitura fica restrita ao usuário autenticado cujo e-mail corresponda ao configurado na regra. Como a criação é pública, regras não substituem proteção contra spam; se houver abuso, adicione App Check e/ou uma camada de validação adicional.
